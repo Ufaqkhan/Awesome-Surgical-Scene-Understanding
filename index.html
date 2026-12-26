@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surgical Scene Understanding in the Era of Foundation AI Models · IEEE Access 2026</title>
+  <meta name="description" content="A survey of AI for surgical video, with a browsable taxonomy of methods, a catalogue of datasets and models, and the open problems ahead. IEEE Access, 2026.">
+  <meta property="og:title" content="Surgical Scene Understanding in the Era of Foundation AI Models">
+  <meta property="og:description" content="A comprehensive review in IEEE Access, with a browsable taxonomy, datasets, models and open problems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ufaqkhan.github.io/Awesome-Surgical-Scene-Understanding/">
+  <meta property="og:image" content="https://ufaqkhan.github.io/Awesome-Surgical-Scene-Understanding/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ufaqkhan.github.io/Awesome-Surgical-Scene-Understanding/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <script>
+    /* Light by default, dark only when the visitor chose it */
+    (function () { try { if (localStorage.getItem("ssu-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {} })();
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13"/><path d="M8 12V8h4M16 8h4v4M20 16v4h-4M12 20H8v-4"/></svg><span>Surgical Scene Understanding</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#taxonomy">Taxonomy</a>
+      <a href="#models">Models</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#open">Open problems</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <button class="nav__theme" id="theme" type="button" aria-label="Switch to the dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="hero__text">
+      <p class="hero__venue"><b>IEEE Access</b>, volume 14, 2026</p>
+      <h1>Surgical Scene Understanding in the Era of Foundation AI Models</h1>
+      <p class="hero__sub">A Comprehensive Review</p>
+      <p class="authors"><span>Ufaq Khan<sup>1</sup></span> <span>Umair Nawaz<sup>1</sup></span> <span>Adnan Qayyum<sup>2</sup></span> <span>Insha Baig<sup>3</sup></span> <span>Mahmood Alam<sup>4</sup></span> <span>Shazad Q. Ashraf<sup>4</sup></span> <span>Yutong Xie<sup>1</sup></span> <span>Muhammad Haris Khan<sup>1</sup></span> <span>Muhammad Bilal<sup>4</sup></span> <span>Junaid Qadir<sup>5</sup></span></p>
+      <p class="affil"><span><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence</span> <span><sup>2</sup>Hamad Bin Khalifa University</span> <span><sup>3</sup>Symbiosis International University</span> <span><sup>4</sup>Birmingham City University</span> <span><sup>5</sup>Qatar University</span></p>
+      <p class="links">
+        <a class="btn btn--main" href="https://ieeexplore.ieee.org/document/11674139" target="_blank" rel="noopener">Read the paper</a>
+        <a class="btn" href="https://arxiv.org/abs/2502.14886" target="_blank" rel="noopener">arXiv</a>
+        <a class="btn" href="#taxonomy">Taxonomy</a>
+        <a class="btn" href="#cite">BibTeX</a>
+      </p>
+    </div>
+
+    <figure class="scope" id="scope">
+      <div class="scope__modes" role="group" aria-label="What the model sees">
+        <button type="button" data-mode="all" aria-pressed="true">All<span> tasks</span></button>
+        <button type="button" data-mode="detection" aria-pressed="false">Detection</button>
+        <button type="button" data-mode="segmentation" aria-pressed="false">Segmentation</button>
+        <button type="button" data-mode="tracking" aria-pressed="false">Tracking</button>
+        <button type="button" data-mode="pose" aria-pressed="false">Pose</button>
+        <button type="button" data-mode="depth" aria-pressed="false">Depth</button>
+      </div>
+      <div class="scope__view" tabindex="0" role="group" aria-label="Gallbladder operation seen through an endoscope. Use the arrow keys to move the instrument.">
+        <img src="assets/img/scope/still.webp" width="1000" height="800" alt="Rendered view of a gallbladder operation with a hook and a grasper, annotated with detection, tracking, segmentation, pose and anatomy">
+        <canvas aria-hidden="true"></canvas>
+        <svg class="scope__ann" viewBox="0 0 1000 800" aria-hidden="true"></svg>
+        <div class="scope__tags" aria-hidden="true"></div>
+        <p class="scope__scale" aria-hidden="true"><span>Near</span><i></i><span>Far</span></p>
+      </div>
+      <figcaption class="phase">
+        <p class="phase__row"><b id="scopePhase">Gallbladder dissection</b><span id="scopeAction">Hook dissects the gallbladder</span></p>
+        <div class="phase__bar" role="group" aria-label="Phase of the operation">
+          <button type="button" style="flex:9" aria-label="Preparation" title="Preparation" aria-pressed="false"></button>
+          <button type="button" style="flex:22" aria-label="Calot triangle dissection" title="Calot triangle dissection" aria-pressed="false"></button>
+          <button type="button" style="flex:11" aria-label="Clipping and cutting" title="Clipping and cutting" aria-pressed="false"></button>
+          <button type="button" style="flex:28" aria-label="Gallbladder dissection" title="Gallbladder dissection" aria-pressed="true"></button>
+          <button type="button" style="flex:9" aria-label="Gallbladder packaging" title="Gallbladder packaging" aria-pressed="false"></button>
+          <button type="button" style="flex:16" aria-label="Cleaning and coagulation" title="Cleaning and coagulation" aria-pressed="false"></button>
+          <button type="button" style="flex:9" aria-label="Gallbladder retraction" title="Gallbladder retraction" aria-pressed="false"></button>
+        </div>
+        <p class="phase__hint"><span><span class="phase__live">Steer the instrument or pick a phase.</span> Rendered scene, not patient video.</span><button type="button" id="scopePause">Pause</button></p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="wrap">
+      <p class="lead">Surgeons increasingly work from video. This survey asks how well AI understands what that video shows, and what changes with foundation models such as SAM, DINO and CLIP.</p>
+      <div class="over">
+        <figure class="fig over__fig">
+          <a class="fig__zoom" href="assets/img/scene-tasks.webp"><img src="assets/img/scene-tasks.webp" width="906" height="587" alt="Overview of surgical tasks. Workflow modelling with phases and skill scores, instrument detection, segmentation, pose and tracking, and depth, tissue and anatomy maps."></a>
+          <figcaption>The tasks behind surgical scene understanding, from the course of the operation to the tools and the tissue in view.</figcaption>
+        </figure>
+        <div class="over__text">
+          <dl>
+            <dt>Tool recognition</dt><dd>Segmentation, detection, tracking and pose of the instruments in view.</dd>
+            <dt>Workflow analysis</dt><dd>The phase of the operation, the actions in it, and the anatomy involved.</dd>
+            <dt>Training and simulation</dt><dd>Video generation, question answering, 3D reconstruction and skill assessment.</dd>
+          </dl>
+          <p>The three depend on each other. Knowing which tool is in use helps to name the phase, and knowing the phase makes simulated training more realistic. The paper covers them in 56 pages and 366 references.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hard" aria-labelledby="hard-h">
+    <div class="wrap hard__head">
+      <h2 id="hard-h">Why surgical video is hard</h2>
+      <p>Smoke, blood, glare and motion hide the very things a model needs to find. The red boxes show instruments that are easy to miss.</p>
+    </div>
+    <ul class="wrap strip">
+      <li><img src="assets/img/frame-flare.webp" width="259" height="143" alt="Bright glare from an instrument"><span>Instrument flare</span></li>
+      <li><img src="assets/img/frame-blood.webp" width="260" height="143" alt="Tool tip partly covered by blood"><span>Blood</span></li>
+      <li><img src="assets/img/frame-smoke.webp" width="259" height="143" alt="Instrument seen through smoke"><span>Smoke</span></li>
+      <li><img src="assets/img/frame-dark.webp" width="259" height="143" alt="Instrument in a dark region"><span>Low light</span></li>
+      <li><img src="assets/img/frame-motion.webp" width="259" height="143" alt="Blurred moving instrument"><span>Motion blur</span></li>
+      <li><img src="assets/img/frame-tools.webp" width="259" height="143" alt="Several overlapping instruments"><span>Several tools</span></li>
+      <li><img src="assets/img/frame-organ.webp" width="259" height="143" alt="Instrument partly behind an organ"><span>Hidden by an organ</span></li>
+      <li><img src="assets/img/frame-transparent.webp" width="259" height="143" alt="Transparent instrument over tissue"><span>Transparent tool</span></li>
+    </ul>
+    <div class="wrap hard__cols">
+      <div><h3>What the camera sees</h3><p>Tissue deforms, the field of view is small, and tools of similar shape overlap or sit at the edge of the frame.</p></div>
+      <div><h3>What the data covers</h3><p>Cholec80 holds 80 gallbladder operations from one center, and JIGSAWS holds 39 robotic trials on phantoms. Label schemes differ, and few benchmarks report how well annotators agree.</p></div>
+      <div><h3>What the clinic requires</h3><p>Patient privacy, changing regulation and protection against bias. The surgeon stays responsible, so a system has to support the decision, not make it.</p></div>
+    </div>
+    <p class="wrap credit">Frames adapted from <a href="#" data-ref="ceron2022real">Cerón et al., 2022</a>.</p>
+  </section>
+
+  <section class="sec" id="taxonomy">
+    <div class="wrap">
+      <div class="head">
+        <h2>A taxonomy of the field</h2>
+        <p>The survey sorts the literature into the models themselves and three areas of use. Each branch lists its topics with representative work, and the names link to the papers. Choose a view to see where an idea has taken hold.</p>
+      </div>
+      <div class="lens" role="group" aria-label="Highlight in the taxonomy">
+        <button type="button" data-lens="F" aria-pressed="true">Foundation models</button>
+        <button type="button" data-lens="L" aria-pressed="false">Few or no labels</button>
+        <button type="button" data-lens="" aria-pressed="false">No highlight</button>
+        <p id="lensNote" aria-live="polite"></p>
+      </div>
+      <div class="tree" id="tree"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="models">
+    <div class="wrap">
+      <div class="head">
+        <h2>Foundation models in surgery</h2>
+        <p>A foundation model learns general features from a very large dataset and is then adapted to a task. That suits surgery, where expert labels are scarce and light adaptation reduces how many are needed.</p>
+      </div>
+      <div class="fm">
+        <figure class="fig">
+          <a class="fig__zoom" href="assets/img/foundation-models.webp"><img loading="lazy" src="assets/img/foundation-models.webp" width="1058" height="589" alt="Six families of foundation models, GPT, BERT, LLaMA, DINO, CLIP and SAM, connecting medical data to surgical applications."></a>
+          <figcaption>Six model families between medical data and surgical use.</figcaption>
+        </figure>
+        <dl class="fm__list">
+          <dt>SAM</dt><dd>Segments an object from a point or a box. Adapted to instruments, polyps and CT.</dd>
+          <dt>CLIP</dt><dd>Links images with text, which allows recognition without task-specific labels.</dd>
+          <dt>DINO</dt><dd>Learns from unlabelled images. Adapted to depth and to finding tools in surgical video.</dd>
+          <dt>BERT</dt><dd>Reads surgical reports, health records and operative notes.</dd>
+          <dt>GPT</dt><dd>Answers questions and drafts reports. In one evaluation GPT-4 reached 71.3% on multiple-choice surgical questions but 47.9% on open-ended ones.</dd>
+          <dt>LLaMA</dt><dd>An open language model behind surgical and healthcare assistants.</dd>
+        </dl>
+      </div>
+
+      <h3 class="sub">Four ways to adapt SAM to surgery</h3>
+      <div class="sam">
+        <figure class="fig"><a class="fig__zoom" href="assets/img/sam-desam.webp"><img loading="lazy" src="assets/img/sam-desam.webp" width="1300" height="592" alt="Surgical-DeSAM architecture"></a><figcaption><b><a href="#" data-ref="sheng2024surgical">Surgical-DeSAM</a></b> A detector finds each instrument and hands its box to SAM as the prompt.</figcaption></figure>
+        <figure class="fig"><a class="fig__zoom" href="assets/img/sam-adaptive.webp"><img loading="lazy" src="assets/img/sam-adaptive.webp" width="1295" height="513" alt="AdaptiveSAM architecture"></a><figcaption><b><a href="#" data-ref="paranjape2024adaptivesam">AdaptiveSAM</a></b> Only a few layers are tuned, and the name of the tool serves as a text prompt.</figcaption></figure>
+        <figure class="fig"><a class="fig__zoom" href="assets/img/sam-cycle.webp"><img loading="lazy" src="assets/img/sam-cycle.webp" width="1300" height="630" alt="CycleSAM architecture"></a><figcaption><b><a href="#" data-ref="murali2024cyclesam">CycleSAM</a></b> A new image is matched to one annotated example to place the point prompts.</figcaption></figure>
+        <figure class="fig"><a class="fig__zoom" href="assets/img/surgical-sam-2.webp"><img loading="lazy" src="assets/img/surgical-sam-2.webp" width="1300" height="632" alt="Surgical SAM 2. The current frame passes through an image encoder, memory attention and a mask decoder. The memory bank keeps the first frame and the past frames that differ from the current one, and drops those that are too similar."></a><figcaption><b><a href="#" data-ref="liu2024surgical">Surgical SAM 2</a></b> A memory bank follows the tool through video, and redundant frames are dropped for speed.</figcaption></figure>
+      </div>
+      <p class="credit">Diagrams adapted from the original papers, except Surgical SAM 2, which was drawn for this page.</p>
+
+      <h3 class="sub">Making them light enough for the operating room</h3>
+      <dl class="light">
+        <div><dt>Adapters</dt><dd>Small added modules learn the new task while the large model stays fixed.</dd></div>
+        <div><dt>LoRA</dt><dd>Low-rank updates change deep layers at a fraction of the cost.</dd></div>
+        <div><dt>Prompt tuning</dt><dd>The input is adjusted and the network is left alone.</dd></div>
+        <div><dt>Distillation</dt><dd>A small model learns to imitate a large one.</dd></div>
+        <div><dt>Quantization and pruning</dt><dd>Lower precision and fewer weights make the same model faster.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="findings">
+    <div class="wrap">
+      <h2>What the survey finds</h2>
+      <div class="finds">
+        <div><h3>Foundation models are becoming the default</h3><p>SAM, CLIP, DINO and large vision-language models are turning into the base layer of surgical vision. They still need careful adaptation to privacy, compute and workflow limits.</p></div>
+        <div><h3>Data still decides the result</h3><p>Tool recognition moved from CNNs to transformers and promptable models, which steady predictions across frames. Curated data such as EndoVis and ROBUST-MIS drives progress, and semi-supervised training eases the labelling load.</p></div>
+        <div><h3>Workflow needs time and language</h3><p>Temporal and vision-language models now lead phase and triplet recognition, ahead of recurrent networks. Evaluation has to reflect long, branching procedures and the variety of real operating rooms.</p></div>
+        <div><h3>Assistants need guardrails</h3><p>Synthetic video, simulation and language agents make training scalable and skill scores more objective. Assistants can summarize, retrieve and guide, but they have to show when they are unsure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="catalogue">
+    <div class="wrap">
+      <div class="head">
+        <h2>Browse the catalogue</h2>
+        <p>The survey's tables in one place. Pick a group, then filter by any word, such as a dataset, a procedure or a way of learning.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Catalogue groups"></div>
+      <div class="find">
+        <label for="q">Filter</label>
+        <input id="q" type="search" placeholder="Try EndoVis, cataract or public" autocomplete="off">
+        <span id="count" aria-live="polite"></span>
+      </div>
+      <div class="tablewrap" id="panel" role="tabpanel" tabindex="0" aria-label="Catalogue table"></div>
+      <button class="btn more" id="more" type="button" hidden></button>
+      <p class="credit" id="tableNote"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="context">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it differs from earlier surveys</h2>
+        <p>Earlier reviews concentrate on one task or one family of models. This one follows generative, vision-language and foundation models across all three areas, together with datasets, regulation and open problems.</p>
+      </div>
+      <div class="matrix" id="matrix"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="open">
+    <div class="wrap">
+      <div class="head">
+        <h2>Open problems</h2>
+        <p>Where the survey sees the most important work ahead.</p>
+      </div>
+      <div class="open">
+        <div>
+          <h3>Technical</h3>
+          <dl>
+            <dt>Data and annotation</dt><dd>Learn from unlabelled video, and share footage between hospitals without exposing patients.</dd>
+            <dt>Clinical integration</dt><dd>Fit existing equipment and lower the mental load on the surgeon.</dd>
+            <dt>Robustness</dt><dd>Hold up across hospitals, devices and regions without retraining from scratch.</dd>
+            <dt>Explainability</dt><dd>Give reasons a clinician can inspect, not only a score.</dd>
+            <dt>Robotic surgery</dt><dd>Connect video analysis more closely with instrument control.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Ethical and regulatory</h3>
+          <dl>
+            <dt>Human skill</dt><dd>Keep trainees active, so that they are ready when automation is not enough.</dd>
+            <dt>Accountability</dt><dd>Build in fairness, transparency and a clear line of responsibility.</dd>
+            <dt>Regulation</dt><dd>Show safety and performance under FDA and EU rules, and keep monitoring after release.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Beyond single-frame perception</h3>
+          <dl>
+            <dt>Multimodal fusion</dt><dd>Join video with patient records, sensors and pathology.</dd>
+            <dt>Personal feedback</dt><dd>Use virtual and augmented reality to coach each trainee.</dd>
+            <dt>Long-horizon reasoning</dt><dd>Agree on a shared vocabulary for triplets and score whole procedures, not isolated frames.</dd>
+            <dt>Grounded agents</dt><dd>Tie every suggestion to a moment in the video and to a named source.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cite">
+    <div class="wrap">
+      <h2>Cite the survey</h2>
+      <div class="bib">
+        <button class="btn" id="copy" type="button">Copy BibTeX</button>
+        <pre id="bibtex">@article{khan2026surgical,
+  title   = {Surgical Scene Understanding in the Era of Foundation {AI} Models: A Comprehensive Review},
+  author  = {Khan, Ufaq and Nawaz, Umair and Qayyum, Adnan and Baig, Insha and Alam, Mahmood and
+             Ashraf, Shazad Q. and Xie, Yutong and Khan, Muhammad Haris and Bilal, Muhammad and Qadir, Junaid},
+  journal = {IEEE Access},
+  volume  = {14},
+  pages   = {137034--137089},
+  year    = {2026},
+  doi     = {10.1109/ACCESS.2026.3729436}
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Published open access in <a href="https://doi.org/10.1109/ACCESS.2026.3729436" target="_blank" rel="noopener">IEEE Access</a> under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license. Third-party images belong to the authors credited beside them.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure"><button class="btn" type="button" id="zoomClose">Close</button><img alt=""></dialog>
+
+<script src="assets/data/survey.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/scope.js?v=6"></script>
+</body>
+</html>
